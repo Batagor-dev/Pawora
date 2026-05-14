@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Base Structure Project
 
-## Getting Started
+Proyek ini dibangun menggunakan **Next.js versi 16** dan memerlukan **Node.js versi 26.1.0**.
 
-First, run the development server:
+## 📂 Struktur Folder Proyek
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Struktur direktori di bawah ini dirancang untuk mempermudah skalabilitas dan kerapian kode. Berikut adalah penjelasan (dalam Bahasa Indonesia) untuk masing-masing folder:
+
+```text
+my-app/
+│
+├── app/                     # App Router Next.js (Folder utama untuk routing halaman)
+│   ├── layout.tsx           # Layout dasar/utama untuk seluruh aplikasi
+│   ├── page.tsx             # Halaman utama (Home page)
+│
+├── components/              # Tempat untuk komponen UI yang bisa digunakan ulang (Reusable UI)
+│   ├── ui/                  # Komponen UI dasar dan kecil (seperti Button, Input, Modal)
+│   ├── shared/              # Komponen gabungan yang dipakai di banyak tempat (seperti Navbar, Footer)
+│   └── sections/            # Komponen besar yang mewakili satu bagian halaman (seperti HeroSection)
+│
+├── features/                # Kode yang dikelompokkan secara spesifik berdasarkan "Fitur" (Feature-driven)
+│   ├── auth/                # (Contoh: Fitur Autentikasi / Login)
+│   │   ├── components/      # Komponen UI yang HANYA dipakai untuk fitur Auth
+│   │   ├── hooks/           # Custom hooks yang HANYA dipakai untuk fitur Auth
+│   │   ├── services/        # Logika pemanggilan API (Fetch/Axios) untuk fitur Auth
+│   │   ├── store/           # State management khusus untuk fitur Auth
+│   │   └── types/           # Definisi tipe data TypeScript khusus untuk fitur Auth
+│
+├── lib/                     # Utility global (Fungsi-fungsi pembantu umum yang bisa dipakai di mana saja)
+│
+├── hooks/                   # Custom hooks global (Hooks pembantu umum)
+│
+├── constants/               # Data statis global (Misalnya URL dasar, daftar menu statis, nilai konstan)
+│
+├── public/                  # Aset publik statis (Bisa diakses langsung lewat URL browser)
+│   ├── images/              # Folder khusus gambar (PNG, JPG, dll)
+│   └── icons/               # Folder khusus ikon (SVG, ICO, dll)
+│
+├── .env.local               # File untuk menyimpan variabel environment lokal (Jangan di-commit ke Git!)
+├── AGENTS.md                # Aturan dan instruksi khusus untuk asisten AI (AI coding assistant)
+├── CLAUDE.md                # Aturan spesifik untuk Claude AI
+├── eslint.config.mjs        # Konfigurasi untuk ESLint (pengecekan error kode)
+├── middleware.ts            # Middleware Next.js (Biasa dipakai untuk mengecek sesi login atau redirect)
+├── next-env.d.ts            # Deklarasi tipe dasar dari Next.js (Dibuat otomatis, jangan diubah manual)
+├── next.config.js           # Konfigurasi utama dari Next.js
+├── package-lock.json        # Mengunci versi spesifik dari library/dependensi npm
+├── package.json             # Daftar library/dependensi yang digunakan beserta script NPM
+├── postcss.config.js        # Konfigurasi PostCSS (Biasa digunakan untuk memproses Tailwind CSS)
+├── README.md                # File dokumen ini sendiri
+└── tsconfig.json            # Konfigurasi TypeScript untuk proyek ini
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Cara Menjalankan Proyek di Komputer Lokal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Pastikan versi Node.js Anda adalah **v26.1.0**. Anda bisa mengeceknya dengan menjalankan perintah:
+   ```bash
+   node -v
+   ```
+2. Instal semua dependensi proyek:
+   ```bash
+   npm install
+   ```
+3. Jalankan *development server*:
+   ```bash
+   npm run dev
+   ```
+4. Buka browser dan akses [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ☁️ Deployment (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cara termudah untuk melakukan *deploy* (mempublikasikan) aplikasi Next.js ini adalah dengan menggunakan [Platform Vercel](https://vercel.com/new). Vercel dibuat oleh pembuat Next.js sendiri sehingga prosesnya sangat mudah.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Langkah-langkah deployment dasar:**
+1. *Push* kode sumber proyek ini ke repository GitHub, GitLab, atau Bitbucket Anda.
+2. Buka dashboard Vercel, lalu pilih **"Add New Project"**.
+3. Import repository Anda.
+4. Vercel secara otomatis akan mendeteksi bahwa ini adalah proyek Next.js.
+5. Klik **"Deploy"**. Vercel akan mengurus proses *build* dan aplikasi Anda akan segera *live*!
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Untuk panduan lebih lengkap, silakan lihat [Dokumentasi Deployment Next.js](https://nextjs.org/docs/app/building-your-application/deploying).
