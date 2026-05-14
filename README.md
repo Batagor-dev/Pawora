@@ -9,28 +9,48 @@ Struktur direktori di bawah ini dirancang untuk mempermudah skalabilitas dan ker
 ```text
 my-app/
 │
-├── app/                     # App Router Next.js (Folder utama untuk routing halaman)
-│   ├── layout.tsx           # Layout dasar/utama untuk seluruh aplikasi
-│   ├── page.tsx             # Halaman utama (Home page)
+├── src/                     # App Router Next.js (Folder utama untuk routing halaman)
+│   └── app/                 # App Router Next.js (Folder utama untuk routing halaman)
+│       ├── layout.tsx       # Layout dasar/utama untuk seluruh aplikasi
+│       ├── page.tsx         # Halaman utama (Home page)
+│       └── globals.css      # CSS global
 │
 ├── components/              # Tempat untuk komponen UI yang bisa digunakan ulang (Reusable UI)
 │   ├── ui/                  # Komponen UI dasar dan kecil (seperti Button, Input, Modal)
+│   │   └── button.tsx       # Komponen UI dasar dan kecil (seperti Button, Input, Modal)
 │   ├── shared/              # Komponen gabungan yang dipakai di banyak tempat (seperti Navbar, Footer)
+│   │   └── navbar.tsx       # Komponen Navbar
 │   └── sections/            # Komponen besar yang mewakili satu bagian halaman (seperti HeroSection)
+│       └── hero.tsx         # Komponen Hero Section
 │
 ├── features/                # Kode yang dikelompokkan secara spesifik berdasarkan "Fitur" (Feature-driven)
-│   ├── auth/                # (Contoh: Fitur Autentikasi / Login)
-│   │   ├── components/      # Komponen UI yang HANYA dipakai untuk fitur Auth
-│   │   ├── hooks/           # Custom hooks yang HANYA dipakai untuk fitur Auth
-│   │   ├── services/        # Logika pemanggilan API (Fetch/Axios) untuk fitur Auth
-│   │   ├── store/           # State management khusus untuk fitur Auth
-│   │   └── types/           # Definisi tipe data TypeScript khusus untuk fitur Auth
+│   └── auth/                # (Contoh: Fitur Autentikasi / Login)
+│       ├── components/      # Komponen UI yang HANYA dipakai untuk fitur Auth
+│       │   └── login-form.tsx # Komponen Login Form
+│       ├── hooks/           # Custom hooks yang HANYA dipakai untuk fitur Auth
+│       │   └── useLogin.ts  # Custom hook Login
+│       ├── services/        # Logika pemanggilan API (Fetch/Axios) untuk fitur Auth
+│       │   └── login.ts     # Service untuk fitur Auth
+│       ├── store/           # State management khusus untuk fitur Auth
+│       │   └── auth.store.ts # State Auth      
+│       ├── types/           # Definisi tipe data TypeScript khusus untuk fitur Auth
+│       │   └── auth.types.ts # Tipe data Auth
+│       └── utils/           # Definisi utility khusus untuk fitur Auth
+│           └── validate-password.ts # Validasi password
 │
 ├── lib/                     # Utility global (Fungsi-fungsi pembantu umum yang bisa dipakai di mana saja)
+│   ├── axios.ts             # Konfigurasi Axios
+│   ├── fetcher.ts           # Konfigurasi Fetch API
+│   ├── prisma.ts            # Konfigurasi Prisma ORM
+│   └── utils.ts             # Utility global
 │
 ├── hooks/                   # Custom hooks global (Hooks pembantu umum)
+│   ├── useTheme.ts          # Custom hook untuk tema
+│   └── useDebounce.ts       # Custom hook untuk debounce
 │
 ├── constants/               # Data statis global (Misalnya URL dasar, daftar menu statis, nilai konstan)
+│   ├── routes.ts            # Definisi rute aplikasi
+│   └── metadata.ts          # Metadata aplikasi
 │
 ├── public/                  # Aset publik statis (Bisa diakses langsung lewat URL browser)
 │   ├── images/              # Folder khusus gambar (PNG, JPG, dll)
