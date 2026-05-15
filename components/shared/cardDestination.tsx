@@ -1,6 +1,9 @@
+"use client";
+
 import React from 'react';
 import Image from 'next/image';
 import { HiLocationMarker } from 'react-icons/hi';
+import { motion, Variants } from 'framer-motion';
 
 interface CardDestinationProps {
   image: string;
@@ -8,9 +11,24 @@ interface CardDestinationProps {
   location: string;
 }
 
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.25, 0.46, 0.45, 0.94]
+    }
+  }
+};
+
 const CardDestination: React.FC<CardDestinationProps> = ({ image, name, location }) => {
   return (
-    <div className="group relative overflow-hidden rounded-[2rem] bg-white shadow-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[300px] flex flex-col">
+    <motion.div 
+      variants={itemVariants}
+      className="group relative overflow-hidden rounded-[2rem] bg-white shadow-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[300px] flex flex-col"
+    >
       {/* Image Container - Adjusted to be more landscape-friendly within the flex column if needed, or keeping it as is but reducing height */}
       <div className="relative h-full w-full overflow-hidden">
         <Image
@@ -38,7 +56,7 @@ const CardDestination: React.FC<CardDestinationProps> = ({ image, name, location
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

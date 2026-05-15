@@ -2,6 +2,29 @@
 
 import React from "react";
 import CardPrice from "../shared/cardPrice";
+import { motion, Variants } from "framer-motion";
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const headerVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut",
+    },
+  },
+};
 
 const Prices = () => {
   const packages = [
@@ -50,8 +73,14 @@ const Prices = () => {
     <section className="py-24 bg-sky-white relative" id="pricing">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-sm font-black tracking-widest text-secondary uppercase mb-3 animate-fade-in">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={headerVariants}
+          className="text-center mb-16"
+        >
+          <h2 className="text-sm font-black tracking-widest text-secondary uppercase mb-3">
             Pricing & Packages
           </h2>
           <h3 className="text-4xl md:text-5xl font-bold text-primary mb-6 text-balance">
@@ -60,10 +89,16 @@ const Prices = () => {
           <p className="text-lg text-secondary/70 max-w-2xl mx-auto font-medium">
             Explore our carefully curated packages designed to give you the best experience at an unforgettable value.
           </p>
-        </div>
+        </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={containerVariants}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {packages.map((pkg) => (
             <CardPrice
               key={pkg.id}
@@ -74,7 +109,7 @@ const Prices = () => {
               imageAlt={pkg.imageAlt}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

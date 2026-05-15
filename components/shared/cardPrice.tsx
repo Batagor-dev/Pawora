@@ -1,5 +1,8 @@
+"use client";
+
 import React from 'react';
 import Link from "next/link";
+import { motion, Variants } from 'framer-motion';
 
 interface CardPriceProps {
   title: string;
@@ -9,6 +12,18 @@ interface CardPriceProps {
   imageAlt: string;
 }
 
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.25, 0.46, 0.45, 0.94]
+    }
+  }
+};
+
 const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc, imageAlt }) => {
     // Replace with the actual Veyora WhatsApp number
     const whatsappNumber = "6281234567890";
@@ -17,7 +32,10 @@ const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc,
     const whatsappMessage = encodeURIComponent("Hello Veyora team, I am interested in your holiday packages and would like to get more information.");
 
   return (
-    <div className="relative overflow-hidden rounded-[32px] group h-[520px] w-full flex flex-col justify-end p-8 shadow-xl shadow-slate-200/50">
+    <motion.div 
+      variants={itemVariants}
+      className="relative overflow-hidden rounded-[32px] group h-[520px] w-full flex flex-col justify-end p-8 shadow-xl shadow-slate-200/50"
+    >
       {/* Background Image */}
       <div className="absolute inset-0 w-full h-full">
         <img 
@@ -54,7 +72,7 @@ const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc,
                   Booking Now
               </Link>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
