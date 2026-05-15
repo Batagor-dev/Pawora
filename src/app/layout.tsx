@@ -20,8 +20,8 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Veyora - Luxury Destinations",
-  description: "Experience the best destinations with Veyora.",
+  title: "Pawora - Premium Pet Care & Grooming",
+  description: "Give your furry friends the luxury treatment they deserve at Pawora.",
 };
 
 export default function RootLayout({
