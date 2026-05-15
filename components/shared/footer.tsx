@@ -1,8 +1,31 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
+    const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (href.startsWith("#")) {
+            e.preventDefault();
+            const targetId = href.replace("#", "");
+            if (targetId === "") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                const elem = document.getElementById(targetId);
+                if (elem) {
+                    const offset = 80;
+                    const elementPosition = elem.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            }
+        }
+    };
+
     return (
         <footer className="bg-sky-white border-t border-sand-beige">
             <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -30,42 +53,42 @@ const Footer = () => {
                         </div>
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Services</h3>
+                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Quick Links</h3>
                         <ul className="mt-4 space-y-4">
                             <li>
-                                <Link href="/destinations" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                <a href="#" onClick={(e) => handleScroll(e, "#")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                    Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#destinations" onClick={(e) => handleScroll(e, "#destinations")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
                                     Destinations
-                                </Link>
+                                </a>
                             </li>
                             <li>
-                                <Link href="/booking" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Booking
-                                </Link>
+                                <a href="#benefits" onClick={(e) => handleScroll(e, "#benefits")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                    Benefits
+                                </a>
                             </li>
                             <li>
-                                <Link href="/pricing" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                <a href="#pricing" onClick={(e) => handleScroll(e, "#pricing")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
                                     Pricing
-                                </Link>
+                                </a>
                             </li>
                         </ul>
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Company</h3>
+                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Support</h3>
                         <ul className="mt-4 space-y-4">
                             <li>
-                                <Link href="/about" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    About Us
-                                </Link>
+                                <a href="#contact" onClick={(e) => handleScroll(e, "#contact")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                    Contact Us
+                                </a>
                             </li>
                             <li>
-                                <Link href="/contact" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Contact
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/privacy" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Privacy Policy
-                                </Link>
+                                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
+                                    WhatsApp Support
+                                </a>
                             </li>
                         </ul>
                     </div>

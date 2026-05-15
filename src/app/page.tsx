@@ -1,6 +1,8 @@
 import HeroSection from "../../components/sections/hero";
 import BenefitsSection from "../../components/sections/benefits";
 import DestinationsSection from "../../components/sections/destinations";
+import PricesSection from "../../components/sections/prices";
+import CtaSection from "../../components/sections/cta";
 
 export default function Home() {
   return (
@@ -8,6 +10,8 @@ export default function Home() {
       <HeroSection />
       <DestinationsSection />
       <BenefitsSection />
+      <PricesSection />
+      <CtaSection />
     </div>
   );
 }

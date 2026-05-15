@@ -5,16 +5,38 @@ import Link from "next/link";
 import { HiMenuAlt3, HiX, HiArrowNarrowRight } from "react-icons/hi";
 
 const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Destinations", href: "/destinations" },
-    { name: "Benefits", href: "/benefits" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Contact", href: "/contact" },
+    { name: "Home", href: "#" },
+    { name: "Destinations", href: "#destinations" },
+    { name: "Benefits", href: "#benefits" },
+    { name: "Pricing", href: "#pricing" },
+    { name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+
+    const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        e.preventDefault();
+        setIsOpen(false);
+
+        if (href === "#") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+            const targetId = href.replace("#", "");
+            const elem = document.getElementById(targetId);
+            if (elem) {
+                const offset = 80; // Adjust for navbar height
+                const elementPosition = elem.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -27,7 +49,7 @@ const Navbar = () => {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${scrolled
-                    ? "bg-sky-white/90 backdrop-blur-md py-3 shadow-lg border-b border-primary/5"
+                    ? "bg-sky-white/80 backdrop-blur-lg py-3 shadow-sm border-b border-primary/10"
                     : "bg-transparent py-5"
                 }`}
         >
@@ -35,7 +57,7 @@ const Navbar = () => {
                 <div className="grid grid-cols-2 md:grid-cols-3 items-center">
                     {/* Logo - Pojok Kiri */}
                     <div className="flex justify-start">
-                        <Link href="/" className="group flex items-center space-x-2">
+                        <Link href="#" className="group flex items-center space-x-2">
                             <span className={`text-3xl font-bold transition-colors duration-300 font-latin ${scrolled ? "text-primary" : "text-white"
                                 }`}>
                                 Veyora
@@ -46,9 +68,10 @@ const Navbar = () => {
                     {/* Desktop Menu - Tengah */}
                     <div className="hidden md:flex justify-center items-center space-x-8">
                         {navLinks.map((link) => (
-                            <Link
+                            <a
                                 key={link.name}
                                 href={link.href}
+                                onClick={(e) => handleScroll(e, link.href)}
                                 className={`text-base font-bold transition-colors duration-300 relative group ${scrolled
                                         ? "text-secondary hover:text-primary"
                                         : "text-white/90 hover:text-white"
@@ -57,22 +80,24 @@ const Navbar = () => {
                                 {link.name}
                                 <span className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${scrolled ? "bg-primary" : "bg-accent"
                                     }`} />
-                            </Link>
+                            </a>
                         ))}
                     </div>
 
                     {/* Booking Button - Pojok Kanan */}
                     <div className="flex justify-end items-center space-x-4">
                         <div className="hidden md:block">
-                            <Link
-                                href="/booking"
-                                className={`inline-flex items-center px-8 py-2.5 font-black rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-xl ${scrolled
+                            <a
+                                href="https://wa.me/6281234567890"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center px-8 py-2.5 font-black rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl ${scrolled
                                         ? "bg-accent text-primary hover:bg-primary hover:text-accent shadow-accent/20"
                                         : "bg-accent text-primary hover:bg-white hover:text-primary shadow-accent/30"
                                     }`}
                             >
                                 Booking Now
-                            </Link>
+                            </a>
                         </div>
 
                         {/* Mobile menu button */}
@@ -123,26 +148,28 @@ const Navbar = () => {
                     <div className="flex-grow overflow-y-auto pt-4 pb-6 px-4">
                         <div className="space-y-2">
                             {navLinks.map((link) => (
-                                <Link
+                                <a
                                     key={link.name}
                                     href={link.href}
-                                    onClick={() => setIsOpen(false)}
+                                    onClick={(e) => handleScroll(e, link.href)}
                                     className="block px-4 py-3 text-lg font-bold text-primary hover:bg-sand-beige rounded-xl transition-all"
                                 >
                                     {link.name}
-                                </Link>
+                                </a>
                             ))}
                         </div>
                     </div>
 
                     <div className="p-6 border-t border-sand-beige bg-sky-white/50">
-                        <Link
-                            href="/booking"
+                        <a
+                            href="https://wa.me/6281234567890"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             onClick={() => setIsOpen(false)}
-                            className="block w-full text-center px-6 py-4 text-base font-black text-primary bg-accent rounded-2xl shadow-xl shadow-accent/20 hover:bg-primary hover:text-accent transition-all"
+                            className="block w-full text-center px-6 py-4 text-base font-black text-primary bg-accent rounded-2xl shadow-xl shadow-accent/20 hover:scale-105 active:scale-95 transition-all"
                         >
                             Booking Now
-                        </Link>
+                        </a>
                     </div>
                 </div>
             </div>

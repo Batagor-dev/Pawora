@@ -28,16 +28,19 @@ const Destinations = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <span className="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">Top Destinations</span>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-primary leading-tight">
-              Explore Our <span className="premium-gradient-text">Indonesian</span> Wonders
-            </h2>
-          </div>
-          <p className="text-secondary/70 text-lg max-w-md">
-            Discover the breathtaking beauty of the Indonesian archipelago, from crystal clear waters to majestic volcanic landscapes.
-          </p>
+            <div className="max-w-2xl">
+                <span className="text-secondary font-black uppercase tracking-widest text-sm mb-3 block animate-fade-in">
+                    Top Destinations
+                </span>
+                <h2 className="text-4xl md:text-5xl font-bold text-primary text-balance">
+                    Explore Our <span className="font-latin italic text-secondary">Indonesian</span> Wonders
+                </h2>
+            </div>
+            <p className="text-secondary/70 text-lg max-w-md font-medium">
+                Discover the breathtaking beauty of the Indonesian archipelago, from crystal clear waters to majestic volcanic landscapes.
+            </p>
         </div>
+
 
         {/* Grid - 3 Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
