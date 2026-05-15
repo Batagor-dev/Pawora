@@ -7,21 +7,21 @@ import { motion, Variants } from 'framer-motion';
 const destinationsData = [
     {
         id: 1,
-        name: "Uluwatu Temple",
-        location: "Bali, Indonesia",
-        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop"
+        name: "Labuan Bajo",
+        location: "Flores, Indonesia",
+        image: "/assets/images/destination/labuan-bajo.jpeg"
     },
     {
         id: 2,
-        name: "Komodo Island",
-        location: "East Nusa Tenggara, Indonesia",
-        image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1000&auto=format&fit=crop"
+        name: "Raja Ampat",
+        location: "Papua, Indonesia",
+        image: "/assets/images/destination/raja-ampat.jpeg"
     },
     {
         id: 3,
-        name: "Monas",
-        location: "Jakarta, Indonesia",
-        image: "https://images.unsplash.com/photo-1555899434-94d1368aa7af?q=80&w=1000&auto=format&fit=crop"
+        name: "Banda Neira",
+        location: "Maluku, Indonesia",
+        image: "/assets/images/destination/banda-neira.jpeg"
     }
 ];
 

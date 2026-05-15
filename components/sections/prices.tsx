@@ -38,7 +38,7 @@ const Prices = () => {
         "All Meals",
         "Local Guide"
       ],
-      imageSrc: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=800&auto=format&fit=crop",
+      imageSrc: "/assets/images/price/bajo.jpeg",
       imageAlt: "Labuan Bajo Adventure"
     },
     {
@@ -51,7 +51,7 @@ const Prices = () => {
         "Full Board Meals",
         "Professional Photo"
       ],
-      imageSrc: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=800&auto=format&fit=crop",
+      imageSrc: "/assets/images/price/raja.jpeg",
       imageAlt: "Raja Ampat Paradise"
     },
     {
@@ -64,7 +64,7 @@ const Prices = () => {
         "Snorkeling Trip",
         "All Logistics"
       ],
-      imageSrc: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=800&auto=format&fit=crop",
+      imageSrc: "/assets/images/price/banda.jpeg",
       imageAlt: "Banda Neira History"
     }
   ];

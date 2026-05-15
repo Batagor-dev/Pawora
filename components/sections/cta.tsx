@@ -51,7 +51,7 @@ const Cta = () => {
           className="w-full h-full object-cover"
         />
         {/* Dark Navy Overlay */}
-        <div className="absolute inset-0 bg-primary/90 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-primary/70" />
       </motion.div>
 
       <motion.div 

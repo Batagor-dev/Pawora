@@ -61,7 +61,7 @@ const Hero = () => {
         className="absolute inset-0 z-0"
       >
         <Image
-          src="/images/hero/hero.jpeg"
+          src="/assets/images/hero/hero.jpeg"
           alt="Adventure Travel Hero"
           fill
           priority

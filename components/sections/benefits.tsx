@@ -44,22 +44,22 @@ const Benefits = () => {
   const benefitItems = [
     {
       id: "01",
-      title: "Find trips that fit your freedom",
-      description: "Traveling offers freedom and flexibility, let's ride and enjoy finding out the beauty of the world.",
+      title: "Your Journey, Your Rules",
+      description: "Break free from the ordinary. Discover handpicked trips designed to match your rhythm and soul's desire for freedom.",
       color: "bg-sky-400",
       shadow: "shadow-sky-200"
     },
     {
       id: "02",
-      title: "Get back to nature by travel",
-      description: "The world is a playground and you can freely explore what is natural and build a new life.",
+      title: "Escape to the Wild",
+      description: "Unplug from the noise and reconnect with the Earth. Experience breathtaking landscapes that make you feel truly alive again.",
       color: "bg-indigo-500",
       shadow: "shadow-indigo-200"
     },
     {
       id: "03",
-      title: "Reignite those travel back to life",
-      description: "There are lots of moments to dive into a sea of that making life more glorious, too!",
+      title: "Collect Moments, Not Things",
+      description: "Turn your 'someday' into 'now'. Dive into vibrant cultures and epic adventures that stay with you long after the tan fades.",
       color: "bg-emerald-400",
       shadow: "shadow-emerald-200"
     }
@@ -69,22 +69,22 @@ const Benefits = () => {
     const testimonialData = [
       {
         id: 1,
-        avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-        name: "Amanda Maria",
+        avatar: "/assets/images/users/user-3.png",
+        name: "Mega Lestari",
         rating: "4.9",
         className: "top-10 -left-4 md:top-20 md:-left-20 scale-90 md:scale-100 origin-left"
       },
       {
         id: 2,
-        avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-        name: "Naldo Andre",
+        avatar: "/assets/images/users/user-1.png",
+        name: "Joko Susilo",
         rating: "4.8",
         className: "top-1/2 -translate-y-1/2 -right-4 md:-right-16 scale-90 md:scale-100 origin-right"
       },
       {
         id: 3,
-        avatar: "https://randomuser.me/api/portraits/men/46.jpg",
-        name: "Jan Nicholas",
+        avatar: "/assets/images/users/user-2.png",
+        name: "Ganjar Purwadi",
         rating: "4.9",
         className: "bottom-10 -left-4 md:bottom-24 md:-left-12 scale-90 md:scale-100 origin-left"
       }
@@ -165,7 +165,7 @@ const Benefits = () => {
           >
             {/* Floating Comments via CardBenefit */}
             <CardBenefit
-              mainImage="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=1000&auto=format&fit=crop"
+              mainImage="/assets/images/benefit/raja-ampat.jpeg"
               testimonials={testimonialData}
             />
           </motion.div>
